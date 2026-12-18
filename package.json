@@ -1,0 +1,31 @@
+{
+  "name": "kaalnadaibazar-app",
+  "version": "1.0.0",
+  "description": "Kaalnadai Bazar: livestock marketplace on Google Apps Script, Sheets and Drive",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode gas && node tools/copy-gas.mjs",
+    "build:gas": "vite build --mode gas && node tools/copy-gas.mjs",
+    "preview": "vite build --mode preview",
+    "test": "node --test test/gas/*.test.js",
+    "test:gas": "node --test test/gas/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/baloo-thambi-2": "^5.3.1",
+    "@fontsource/mukta-malar": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  }
+}
