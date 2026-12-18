@@ -1,3 +1,5 @@
+# Runs on every push and pull request: the tests and the builds.
+# It never deploys and never needs a password or key, so there is nothing secret in GitHub.
 name: Test and build
 on:
   push:
