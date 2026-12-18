@@ -65,7 +65,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .status{font-size:.9rem;background:#FFE3B8;border-radius:99px;padding:.05rem .7rem;white-space:nowrap}
 .sale{border-top:2px solid var(--line);margin-top:.8rem}
 .total{font-size:1.3rem}
-footer{background:var(--green);color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.5rem;padding:1.2rem}footer a{color:#FFD9A8}
+
 
 @media(max-width:760px){
   body{padding-bottom:78px}
@@ -132,3 +132,29 @@ fieldset>small{display:block}
 .photos .pic-wait{flex:0 0 100%;aspect-ratio:4/3;border-radius:0}
 .thumbs .pic-wait{width:140px;height:105px}
 iframe.video{height:240px;border:0}
+@media(max-width:760px){.hero{padding:1rem}.hero h1{font-size:1.6rem;margin-bottom:.2em}.big{margin-top:.6rem}}
+/* Phones: animals sit two across, so four fit on the first screen */
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .card .body{padding:.5rem}
+  .card h3{font-size:1rem;margin:.2em 0}
+  .card .price{font-size:1.1rem}
+  .card .body p{font-size:.85rem;overflow-wrap:anywhere}
+  .card .btn{min-height:44px;padding:.3rem .4rem;font-size:.9rem;border-width:2px}
+  .card .swipe{font-size:.7rem}
+}
+/* Animal types: small pills in one line (they scroll sideways if the screen is very narrow) */
+.pills{display:flex;flex-wrap:nowrap;gap:.4rem;overflow-x:auto;padding:.1rem 0 .4rem;-webkit-overflow-scrolling:touch}
+.pills button{flex:0 0 auto;min-height:40px;padding:.2rem .9rem;border:2px solid var(--green);border-radius:99px;background:#fff;color:var(--green);font-weight:700;font-size:.95rem}
+.pills button:active{background:var(--cream)}
+.pills i{font-style:normal;margin-right:.3rem}
+.pills.pick{flex-wrap:wrap;overflow:visible}
+.pills.pick label{position:relative;flex:0 0 auto}.pills.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills.pick span{display:flex;align-items:center;min-height:40px;padding:.2rem .9rem;border:2px solid var(--green);border-radius:99px;background:#fff;color:var(--green);font-weight:700;font-size:.95rem}
+.pills.pick input:checked+span{background:var(--green);color:#fff}
+.pills.pick input:focus-visible+span{outline:3px solid var(--bright);outline-offset:2px}
+.pills button.on{background:var(--green);color:#fff}
+fieldset.types{border:0;padding:0;margin:.8rem 0}
+.pills.pick{flex-wrap:nowrap;overflow-x:auto;gap:.3rem}
+.pills.pick span{padding:.2rem .6rem;font-size:.85rem}
+.pills.pick i{margin-right:.2rem}

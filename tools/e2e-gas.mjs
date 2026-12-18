@@ -29,8 +29,8 @@ const see = async (s, ms = 4000) => { try { await text(s).waitFor({ timeout: ms 
 await pg.goto('file://' + page_);
 ok('opens in Tamil first', (await pg.locator('html').getAttribute('lang')) === 'ta');
 await pg.getByRole('button', { name: /English/ }).click();
-ok('home in English', await see('Buy & Sell Livestock Easily!'));
-await pg.getByRole('button', { name: /BUY ANIMALS/ }).click();
+ok('home in English', await see('Recently added'));
+await pg.getByRole('link', { name: /Buy Animals/ }).first().click();
 ok('buy page shows the approved animal at the buyer price', await see('Kangayam') && await see('25,000'));
 ok('seller details are not on the page', !(await pg.content()).match(/Syed Ali|9843788169|20,000/));
 

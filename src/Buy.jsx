@@ -36,18 +36,14 @@ function Enquiry({ l, me, saved, close, changed }) {
 }
 
 export default function Buy({ listings, category, setCategory, me, saved, isAdmin, changed }) {
-  const [district, setDistrict] = useState('');
   const [picked, setPicked] = useState(null);
-  const districts = [...new Map((listings || []).map((l) => [l.district.toLowerCase(), l.district])).values()].sort();
-  const shown = (listings || []).filter((l) => (!category || l.category === category) && (!district || l.district.toLowerCase() === district.toLowerCase()));
+  const shown = (listings || []).filter((l) => !category || l.category === category);
   return <section>
     {category && <button type="button" className="back" onClick={() => { setCategory(''); nav.go('home'); }}>← {t('Back')}</button>}
     <h1>{t('Buy Animals')}</h1>
-    <div className="filters">
-      <Field label={t('Animal type')}><select value={category} onChange={(e) => setCategory(e.target.value)}>
-        <option value="">{t('All animals')}</option>{CATEGORIES.map(([c]) => <option key={c} value={c}>{t(c)}</option>)}</select></Field>
-      <Field label={t('District')}><select value={district} onChange={(e) => setDistrict(e.target.value)}>
-        <option value="">{t('All districts')}</option>{districts.map((d) => <option key={d}>{d}</option>)}</select></Field>
+    <div className="pills" role="group" aria-label={t('Animal type')}>
+      <button type="button" aria-pressed={!category} className={category ? '' : 'on'} onClick={() => setCategory('')}>{t('All animals')}</button>
+      {CATEGORIES.map(([c, icon]) => <button key={c} type="button" aria-pressed={category === c} className={category === c ? 'on' : ''} onClick={() => setCategory(c)}><i aria-hidden="true">{icon}</i>{t(c)}</button>)}
     </div>
     {listings && !shown.length && <div className="empty"><p>{t('No animals here yet. Call us and tell us what you need.')}</p><CallButton /></div>}
     <div className="grid">{shown.map((l) => <AnimalCard key={l.id} l={l} onEnquire={setPicked} isAdmin={isAdmin} />)}</div>

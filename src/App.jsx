@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@api';
 import { CATEGORIES, PHONE } from './shared.js';
-import { AnimalCard, CallButton, Err, CatPic, Credits } from './ui.jsx';
+import { AnimalCard, CallButton, Err, Credits } from './ui.jsx';
 import Buy from './Buy.jsx';
 import Sell from './Sell.jsx';
 import Admin from './Admin.jsx';
@@ -60,16 +60,7 @@ export default function App() {
     <main>
       <Err>{page !== 'admin' && error}</Err>
       {page === 'home' && <>
-        <section className="hero">
-          <h1>{t('Buy & Sell Livestock Easily!')}</h1>
-          <p>{t('India\'s Trusted Livestock Marketplace')}</p>
-          <div className="big">
-            <button className="btn orange" onClick={() => buy('')}>🔍 {t('BUY ANIMALS')}</button>
-            <button className="btn cream" onClick={() => go('sell')}>➕ {t('SELL ANIMALS')}</button>
-          </div>
-        </section>
-        <h2>{t('Choose an animal')}</h2>
-        <div className="cats">{CATEGORIES.map(([c, icon]) => <button key={c} onClick={() => buy(c)}><CatPic type={c} icon={icon} />{t(c)}</button>)}</div>
+        <div className="pills">{CATEGORIES.map(([c, icon]) => <button key={c} type="button" onClick={() => buy(c)}><i aria-hidden="true">{icon}</i>{t(c)}</button>)}</div>
         <h2>{t('Recently added')}</h2>
         {listings && !listings.length && <div className="empty"><p>{t('No animals yet. Be the first to sell.')}</p><button className="btn orange" onClick={() => go('sell')}>{t('SELL ANIMALS')}</button></div>}
         <div className="grid">{(listings || []).slice(0, 4).map((l) => <AnimalCard key={l.id} l={l} onEnquire={() => buy(l.category)} isAdmin={me?.role === 'admin'} />)}</div>
@@ -97,6 +88,5 @@ export default function App() {
       {page === 'admin' && me && (me.role === 'admin' ? <Admin reload={load} loggedOut={loggedOut} /> : <Login done={loggedIn} />)}
     </main>
     {scrolled && <button type="button" className="totop" aria-label={t('Go to top')} title={t('Go to top')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button>}
-    <footer><strong>{t('Kaalnadai Bazar')}</strong><span>KaalnadaiBazar.in</span><a href="tel:+917601915355">{PHONE}</a></footer>
   </>;
 }

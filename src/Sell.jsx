@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '@api';
 import { CATEGORIES, inr } from './shared.js';
-import { Field, Err, Password, CallButton, NameField, CatPic } from './ui.jsx';
+import { Field, Err, Password, CallButton, NameField } from './ui.jsx';
 import { t, say } from './i18n.js';
 
 // Makes the photo small for slow networks and drops the location saved inside it.
@@ -85,11 +85,10 @@ export default function Sell({ me, name, changed }) {
 
   return <section className="narrow">
     <h1>{t('Sell Animals')}</h1>
-    <p>{t('Fill this form. Kaalnadai Bazar will talk to the buyers for you. Your mobile number is never shown to buyers.')}</p>
     <form onSubmit={submit}>
-      <fieldset><legend>{t('Animal type')}</legend>
-        <div className="choices">{CATEGORIES.map(([c, icon]) =>
-          <label key={c}><input type="radio" name="category" value={c} checked={f.category === c} onChange={set('category')} /><span><CatPic type={c} icon={icon} />{t(c)}</span></label>)}</div>
+      <fieldset className="types" aria-label={t('Animal type')}>
+        <div className="pills pick">{CATEGORIES.map(([c, icon]) =>
+          <label key={c}><input type="radio" name="category" value={c} checked={f.category === c} onChange={set('category')} /><span><i aria-hidden="true">{icon}</i>{t(c)}</span></label>)}</div>
       </fieldset>
       <fieldset><legend>{t('Animal photos (1 to 3)')}</legend>
         {f.photos.length < 3 && <label className="btn upload">{t('📷 Add photo')}<input type="file" accept="image/*" multiple onChange={addPhotos} /></label>}
